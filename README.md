@@ -9,3 +9,4 @@ Prototype pages:
 
 ## Team Members
 - Johan S RodasPiedrahita
+- Johnny Scott III
