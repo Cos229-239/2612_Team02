@@ -4,7 +4,9 @@ Prepared by Rakea Harrison · Team 02 · December 11, 2026
 
 Draft for the team to review. This is the navigation plan and wireframe; the shared backend and app screens still need to be implemented.
 
-![Six sample screens showing the main application flow](WhosBringingWhat_Wireframe.svg)
+![Six sample screens showing the main application flow](WhosBringingWhat_Wireframe.png)
+
+[Editable SVG wireframe](WhosBringingWhat_Wireframe.svg)
 
 ## The idea
 
