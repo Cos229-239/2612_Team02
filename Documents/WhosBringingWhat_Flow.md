@@ -95,4 +95,4 @@ These are acceptance steps for future implementation. They have not been run aga
 - [Johan's live-sync and wireframe feedback](https://discord.com/channels/689561908574945375/1574478243594240010/1580783833614254091)
 - [Week 2 pitch requirements](https://online.fullsail.edu/class_sections/238343/modules/1055800/activities/6019345): exploratory wireframes are allowed; Figma is preferred, and other clear sketches are acceptable.
 
-The detailed Week 3 assignment and rubric review remains pending after the laptop disconnected. This draft does not claim that the Week 3 submissions are complete.
+The Week 1–3 assignment instructions, available rubrics, syllabus, and required Git guides were reviewed on December 11. Week 3 permits meaningful documentation commits on the personal branch. The wireframe remains a draft for team review; the Android starter has not been built or launched locally, and the Week 3 recording and screenshot submissions are still outstanding. [Week 3 recording notes](Harrison_Rakea_Week03_Video_Notes.md) include the screen walkthrough and submission checks.
