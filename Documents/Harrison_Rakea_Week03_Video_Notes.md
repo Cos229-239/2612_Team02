@@ -19,7 +19,7 @@ Record your laptop screen with your microphone on. Your camera is optional. Keep
 
 Hi, I'm Rakea Harrison, and this is my Week 3 progress update for Team 02. Our project is called Who's Bringing What? It's an app for planning a group event and keeping track of what everyone is bringing.
 
-For example, if we're having a game night, we might need pizza, drinks, and plates. Someone creates the event and adds those items. Other people open that same event and claim what they're bringing. The list should show who's bringing each item and what we still need.
+For a game night, someone adds pizza, drinks, and plates. Others join the event and claim what they're bringing, so everyone can see what is still needed.
 
 My main contribution this week was coordinating the main flow and putting together the wireframe and navigation notes. I'm going to show that work, where it is in GitHub, what still needs to be built, and what we need to do next.
 
@@ -39,7 +39,7 @@ Johan also shared feedback from the pitch review. The two main things were that 
 
 This is my personal branch, rakea-personal. My name has also been added to the team members in the README.
 
-The meaningful work on my branch includes the app-flow document, the editable wireframe, and a PNG preview so the team can look at the design easily. The commit called Document event flow and navigation wireframe contains the main planning work. Another commit adds the reviewed PNG preview.
+My branch includes the flow document, the editable wireframe, and its PNG preview. The history shows the original navigation work and the later invite-code revision after Johan's review.
 
 These files are pushed to GitHub, and I opened a draft pull request so the team can review them. The wireframe work is still on my personal branch. For this week's Git activity, the instructions allow meaningful documentation work and say to keep the work on our personal branches. I submitted my Week 3 Git Activity screenshot in FSO on December 12, and it is pending a grade. The shared Android project is still the starter screen. I tried the Gradle wrapper on my laptop, but Java is not installed or available on the path, so I haven't verified a local Android build yet.
 
@@ -47,7 +47,7 @@ These files are pushed to GitHub, and I opened a draft pull request so the team 
 
 **On screen:** Open the PNG. Point to each screen as you explain it. Pause briefly when moving between screens.
 
-This is the six-screen wireframe. The first screen is the events screen. If there aren't any events yet, it gives the user a clear place to create one.
+This is the updated eight-screen wireframe. The first screen is Events. It gives the user a place to create an event or join one with a code.
 
 The second screen is where the user creates an event. They enter a name and create it. If they cancel or go back, they return to the events screen without creating anything.
 
@@ -57,7 +57,9 @@ The fourth screen is for adding an item. The user enters the item and quantity, 
 
 The fifth screen is for claiming an item. In this example, Kea is claiming drinks. The confirmation needs to be accepted before the app shows that item as claimed.
 
-The sixth screen shows the updated list with drinks claimed by Kea. This isn't a separate destination the user needs to navigate to. It's the item list after the claim has been saved. I wanted that to be clear so the screens connect to one main flow instead of feeling like separate pages.
+The sixth screen shows the same item list after drinks has been claimed by Kea. It is an updated state, not another destination.
+
+Johan asked for a six-character invite code instead of a link and a screen for joining. I added both. Screen seven shows the event's code and a Copy code button. Screen eight lets another person enter it and join the existing event. Joining should never create a duplicate event. An invalid code should keep the person on that screen with a short message.
 
 ## 5:00–6:00 · 5. Decisions behind the flow
 
@@ -75,9 +77,9 @@ Another situation is two people trying to claim the same item. We don't want bot
 
 Live syncing is one of the main things we still need to build. If one person adds or claims something, another person looking at that event needs to see the change.
 
-Johan is handling Firebase Authentication and Cloud Firestore for that shared backend. We still need to agree on how people sign in and get access to the same event. The event link and name field in the wireframe are proposals until we settle those details. Johan said he has some live-sync notes, and I asked him to send them in Discord so I can update the flow. Live syncing hasn't been configured in my documentation change.
+Johan is handling Firebase Authentication and Cloud Firestore. I used his notes to add invite-code sharing and joining. The code needs to be checked by the backend before the person can see the event. I also asked whether login should happen before joining; that route is still awaiting confirmation. Live syncing hasn't been configured in my documentation change.
 
-I wrote a walkthrough for testing once the app is connected. We would create game night, add the items, open the same event on another device, and claim drinks. Then we would check that both devices show the same owner and remaining items. We also need to check a competing claim and a failed connection. That will help us tell whether the shared behavior works instead of only checking one screen on one device.
+I wrote a walkthrough for testing once the app is connected. We would create game night, add the items, join it with the code on another device, and claim drinks. Then we would check that both devices show the same owner and remaining items. We also need to check a competing claim and a failed connection. That checks the shared behavior across two devices.
 
 ## 7:10–8:20 · 7. Current status, blockers, and next steps
 
@@ -85,7 +87,7 @@ I wrote a walkthrough for testing once the app is connected. We would create gam
 
 Right now, the wireframe and navigation notes are ready for team review. I added my Trello card with the links, acceptance criteria, a review estimate, and a December 13 target. Johan has confirmed the Firebase work. The remaining blockers are assigning the screens and add-and-claim logic and getting the Android tools set up on my laptop.
 
-My next steps are to get Johan's notes, revise the flow, get the starter project running locally, and work with the team to connect the screens and shared data. My Git Activity proof is submitted. I still need to finish the stand-up evidence and this recording for FSO. I have weekday posts for Monday, Tuesday, and Friday, plus a Saturday update. I haven't found my Wednesday and Thursday stand-ups, so I need to address those honestly rather than change the dates on new posts.
+My next steps are to confirm the login route, get the updated flow reviewed, run the starter locally, and work with the team to connect the screens and shared data. My Git Activity proof is submitted. I still need to finish the stand-up evidence and this recording for FSO. I have weekday posts for Monday, Tuesday, and Friday, plus a Saturday update. I haven't found my Wednesday and Thursday stand-ups, so I need to address those honestly rather than change the dates on new posts.
 
 I don't want us to have a nice-looking list that only works for one person. The goal for the first build is a clear create-event, add-item, and claim-item flow that everyone in the event can use together.
 
