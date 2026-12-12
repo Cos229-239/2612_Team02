@@ -2,6 +2,8 @@
 
 Prepared by Rakea Harrison · Team 02 · December 11, 2026
 
+Updated December 12 after the team's task check-in.
+
 Draft for the team to review. This is the navigation plan and wireframe; the shared backend and app screens still need to be implemented.
 
 ![Six sample screens showing the main application flow](WhosBringingWhat_Wireframe.png)
@@ -63,7 +65,7 @@ Johan's December 10 feedback says this needs to do more than store a local datab
 5. The backend accepts only one claim for an unclaimed item. Two people pressing Claim at the same time must not produce two owners.
 6. A failed write stays visibly unsuccessful. Retrying must not create duplicate items or duplicate events.
 
-The backend has not been chosen or configured in this change. We still need to confirm sign-in, event access, the connection behavior, and who is building the sync layer. The name field and event link in the wireframe are proposals until those decisions are made. An event link identifies the event; the team must also decide how the backend authorizes access.
+Johan proposed Firebase Authentication with Cloud Firestore on December 11. That is the current proposal; no Firebase project, authentication flow, or live-sync implementation is configured in this change. We still need to confirm sign-in, event access, the connection behavior, and who is building the sync layer. The name field and event link in the wireframe are proposals until those decisions are made. An event link identifies the event; the team must also decide how the backend authorizes access.
 
 ## Team work
 
@@ -71,10 +73,10 @@ The backend has not been chosen or configured in this change. We still need to c
 | --- | --- | --- |
 | Rakea Harrison | Coordinate the main flow; prepare this wireframe and navigation notes. | December 8 main-flow message and December 11 follow-up. |
 | Johan RodasPiedrahtia | Project setup. | December 8 message and setup poll vote. |
-| Johnny Scott | Testing and demo. | Testing/demo poll vote. |
+| Johnny Scott | Testing and demo. | Poll vote and December 11 confirmation in the team thread. |
 | Bri Lloyd | Task ownership still needs confirmation. | No task selected in the poll when reviewed. |
 
-Screens, add/claim implementation, and the shared backend still need clear owners. The December 11 team follow-up asks everyone to confirm their part. A poll vote identifies a volunteer; it does not mean the task is finished.
+Screens, add/claim implementation, and the shared backend still need clear owners. The December 12 team follow-up shares this PR, asks Johan to confirm whether he is taking the Firebase setup, asks Bri which remaining part she wants, and requests a time for a short check-in. A poll vote identifies a volunteer; it does not mean the task is finished.
 
 ## Walkthrough for the team
 
@@ -93,6 +95,9 @@ These are acceptance steps for future implementation. They have not been run aga
 
 - [Main-flow plan and ownership poll in the team Git thread](https://discord.com/channels/689561908574945375/1574478240070901823/1579951071109841091)
 - [Johan's live-sync and wireframe feedback](https://discord.com/channels/689561908574945375/1574478243594240010/1580783833614254091)
+- [Johan's Firebase proposal](https://discord.com/channels/689561908574945375/1574478243594240010/1581077955893928069)
+- [Johnny's testing/demo confirmation](https://discord.com/channels/689561908574945375/1574478243594240010/1581089955583623212)
+- [December 12 flow review and task check-in](https://discord.com/channels/689561908574945375/1574478243594240010/1581404068394307624)
 - [Week 2 pitch requirements](https://online.fullsail.edu/class_sections/238343/modules/1055800/activities/6019345): exploratory wireframes are allowed; Figma is preferred, and other clear sketches are acceptable.
 
-The Week 1–3 assignment instructions, available rubrics, syllabus, and required Git guides were reviewed on December 11. Week 3 permits meaningful documentation commits on the personal branch. The wireframe remains a draft for team review; the Android starter has not been built or launched locally, and the Week 3 recording and screenshot submissions are still outstanding. [Week 3 recording notes](Harrison_Rakea_Week03_Video_Notes.md) include the screen walkthrough and submission checks.
+The Week 1–3 assignment instructions, available rubrics, syllabus, and required Git guides were reviewed on December 11. Week 3 permits meaningful documentation commits on the personal branch. The wireframe remains a draft for team review, and the Android starter has not been built or launched locally. Course submissions are tracked in FSO. [Week 3 recording notes](Harrison_Rakea_Week03_Video_Notes.md) include the screen walkthrough and submission checks.
