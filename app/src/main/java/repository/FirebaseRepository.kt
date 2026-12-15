@@ -124,24 +124,6 @@ class FirebaseRepository {
     }
 
     /*
-    Claims an item for a specific guest
-    return True if Successful, False if it fails
-     */
-    suspend fun claimItem(eventCode: String, itemId: String, guestName: String): Boolean {
-        return try {
-            database.collection(eventsCollection)
-                .document(eventCode)
-                .collection(itemsCollection)
-                .document(itemId)
-                .update("claimedBY", guestName)
-                .await()
-            true
-        } catch (e: Exception) {
-            false
-        }
-    }
-
-    /*
     LIVE SYNC FUNCTION
     Listens for realtime updates to the items in an event
      */
@@ -164,4 +146,90 @@ class FirebaseRepository {
         //Clean up the listener when the UI stops observing
         awaitClose { listener.remove() }
     }
+
+    /*
+    Claims an item using a Firestore Transaction to prevent race conditions
+    If two people "Claim" at the same time only the first one succeeds
+     */
+    suspend fun claimItem(eventCode: String, itemId: String, guestName: String): Boolean {
+        return try{
+            val itemReference = database.collection(eventsCollection)
+                .document(eventCode)
+                .collection(itemsCollection)
+                .document(itemId)
+
+            database.runTransaction { transaction ->
+                val snapshot = transaction.get(itemReference)
+                val currentClaim = snapshot.getString("claimedBy")
+
+                if (currentClaim != null) {
+                    throw Exception("Item already claimed by $currentClaim")
+                }
+
+                transaction.update(itemReference, "claimedBy", guestName)
+                true
+            }.await()
+            true
+        } catch (e: Exception){
+            false
+        }
+    }
+
+    //Removes a claim from an item
+    suspend fun unclaimItem(eventCode: String, itemId: String): Boolean {
+        return try {
+            database.collection(eventsCollection)
+                .document(eventCode)
+                .collection(itemsCollection)
+                .document(itemId)
+                .update("claimedBy", null)
+                .await()
+            true
+        } catch (e: Exception){
+            false
+        }
+    }
+
+    //Gets all events created by the current user (Host)
+    suspend fun getMyEvents(): List<Event> {
+        val currentUser = auth.currentUser ?: return emptyList()
+        return try {
+            val snapshot = database.collection(eventsCollection)
+                .whereEqualTo("hostId", currentUser.uid)
+                .get()
+                .await()
+            snapshot.toObjects(Event::class.java)
+        } catch (e: Exception){
+            emptyList()
+        }
+    }
+
+    //Deletes a single item from an event.
+    suspend fun deleteItem(eventCode: String, itemId: String): Boolean {
+        return try {
+            database.collection(eventsCollection)
+                .document(eventCode)
+                .collection(itemsCollection)
+                .document(itemId)
+                .delete()
+                .await()
+            true
+        } catch (e: Exception){
+            false
+        }
+    }
+
+    //Deletes an entire event
+    suspend fun deleteEvent(eventCode: String): Boolean {
+        return try {
+            database.collection(eventsCollection)
+                .document(eventCode)
+                .delete()
+                .await()
+            true
+        } catch (e: Exception){
+            false
+        }
+    }
+
 }
