@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="1750" viewBox="0 0 1260 1750" role="img" aria-labelledby="title description">
+<title id="title">Who's Bringing What? Start-to-finish navigation wireframe</title>
+<desc id="description">Nine grayscale screens show events, creating an event, its item list, adding an item, confirming a claim, the resulting shared event view, sharing an invite code, joining an existing event, and the sign-in entry point. Screen numbers match the navigation table in the accompanying flow document. Shared updates are planned, not implemented.</desc>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#252525}.title{font-size:30px;font-weight:700}.subtitle{font-size:16px}.screen-title{font-size:20px;font-weight:700}.body{font-size:16px}.small{font-size:13px;fill:#4a4a4a}.label{font-size:13px;font-weight:700}.button{font-size:15px;font-weight:700;text-anchor:middle}.light{fill:white}.note{font-size:15px;fill:#3f3f3f}.arrow{fill:none;stroke:#525252;stroke-width:2;marker-end:url(#arrow)}.count{font-size:14px;font-weight:700}.action{font-size:13px;font-weight:700;text-anchor:end}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#525252"/></marker></defs>
+<rect width="1260" height="1750" fill="#f6f6f6"/>
+<text x="40" y="48" class="title">Who’s Bringing What?</text>
+<text x="40" y="80" class="subtitle">Navigation wireframe · Team 02 · Rakea Harrison · 12/13/2026</text>
+<text x="40" y="109" class="note">Draft for team review. These are sample screens. Live syncing still needs to be built.</text>
+<text x="40" y="138" class="note">Start: sign in (9) → events (1) → create or join → add and claim → shared list.</text>
+<g id="events"><rect x="40" y="170" width="360" height="438" rx="12" fill="#fff" stroke="#525252" stroke-width="1.5"/><rect x="41" y="171" width="358" height="72" rx="11" fill="#ededed"/><text x="60" y="199" class="screen-title">1. Events</text><text x="60" y="224" class="small">After successful sign-in (9)</text><text x="62" y="280" class="screen-title">Your events</text><rect x="62" y="310" width="316" height="114" rx="7" fill="#f9f9f9" stroke="#525252" stroke-width="1.5"/><text x="82" y="351" class="body">No events yet.</text><text x="82" y="377" class="small">Create one to get started.</text><rect x="62" y="450" width="316" height="42" rx="6" fill="#252525" stroke="#525252" stroke-width="1.5"/><text x="220" y="477" class="button light">Create event → 2</text><rect x="62" y="508" width="316" height="42" rx="6" fill="#fff" stroke="#525252" stroke-width="1.5"/><text x="220" y="535" class="button">Join event → 8</text><text x="62" y="579" class="small">Existing events open the item list (3).</text></g>
+<g id="create-event"><rect x="450" y="170" width="360" height="438" rx="12" fill="#fff" stroke="#525252" stroke-width="1.5"/><rect x="451" y="171" width="358" height="72" rx="11" fill="#ededed"/><text x="470" y="199" class="screen-title">2. Create event</text><text x="470" y="224" class="small">From Events (1)</text><text x="472" y="285" class="label">Event name *</text><rect x="472" y="294" width="316" height="44" rx="4" fill="#fff" stroke="#525252" stroke-width="1.5"/><text x="484" y="322" class="body">Game night</text><text x="472" y="372" class="label">Date (optional)</text><rect x="472" y="381" width="316" height="44" rx="4" fill="#fff" stroke="#525252" stroke-width="1.5"/><text x="484" y="409" class="body">Pick a date</text><text x="472" y="451" class="small">* Event name is required.</text><rect x="472" y="480" width="316" height="42" rx="6" fill="#252525" stroke="#525252" stroke-width="1.5"/><text x="630" y="507" class="button light">Create → items (3)</text><rect x="472" y="538" width="316" height="42" rx="6" fill="#fff" stroke="#525252" stroke-width="1.5"/><text x="630" y="565" class="button">Cancel → events (1)</text></g>
+<g id="item-list"><rect x="860" y="170" width="360" height="438" rx="12" fill="#fff" stroke="#525252" stroke-width="1.5"/><rect x="861" y="171" width="358" height="72" rx="11" fill="#ededed"/><text x="880" y="199" class="screen-title">3. Event items</text><text x="880" y="224" class="small">Game night · after adding sample items</text><text x="882" y="273" class="count">3 still needed · 0 claimed</text><rect x="882" y="291" width="316" height="63" rx="6" fill="#fff" stroke="#525252" stroke-width="1.5"/><text x="894" y="315" class="body">Pizza</text><text x="894" y="338" class="small">Still needed</text><text x="1185" y="325" class="action">Claim (5)</text><rect x="882" y="365" width="316" height="63" rx="6" fill="#fff" stroke="#525252" stroke-width="1.5"/><text x="894" y="389" class="body">Drinks</text><text x="894" y="412" class="small">Still needed</text><text x="1185" y="399" class="action">Claim (5)</text><rect x="882" y="439" width="316" height="63" rx="6" fill="#fff" stroke="#525252" stroke-width="1.5"/><text x="894" y="463" class="body">Plates</text><text x="894" y="486" class="small">Still needed</text><text x="1185" y="473" class="action">Claim (5)</text><rect x="882" y="519" width="151" height="42" rx="6" fill="#252525" stroke="#525252" stroke-width="1.5"/><text x="957.5" y="546" class="button light">Add item → 4</text><rect x="1049" y="519" width="149" height="42" rx="6" fill="#fff" stroke="#525252" stroke-width="1.5"/><text x="1123.5" y="546" class="button">Invite code → 7</text><text x="882" y="588" class="small">Back → events (1). Keep this event open.</text></g>
+<path d="M 405 389 L 437 389" class="arrow"/><path d="M 815 389 L 847 389" class="arrow"/><text x="40" y="651" class="note">From item list (3): use Add item (4) or Claim (5); both return to the same event.</text>
+<g id="add-item"><rect x="40" y="680" width="360" height="438" rx="12" fill="#fff" stroke="#525252" stroke-width="1.5"/><rect x="41" y="681" width="358" height="72" rx="11" fill="#ededed"/><text x="60" y="709" class="screen-title">4. Add item</text><text x="60" y="734" class="small">From the current event (3)</text><text x="62" y="795" class="label">Item name *</text><rect x="62" y="804" width="316" height="44" rx="4" fill="#fff" stroke="#525252" stroke-width="1.5"/><text x="74" y="832" class="body">Drinks</text><text x="62" y="882" class="label">Quantity</text><rect x="62" y="891" width="316" height="44" rx="4" fill="#fff" stroke="#525252" stroke-width="1.5"/><text x="74" y="919" class="body">1</text><text x="62" y="961" class="small">Blank item names stay on this screen.</text><rect x="62" y="990" width="316" height="42" rx="6" fill="#252525" stroke="#525252" stroke-width="1.5"/><text x="220" y="1017" class="button light">Save → items (3)</text><rect x="62" y="1048" width="316" height="42" rx="6" fill="#fff" stroke="#525252" stroke-width="1.5"/><text x="220" y="1075" class="button">Cancel → items (3)</text></g>
+<g id="claim-item"><rect x="450" y="680" width="360" height="438" rx="12" fill="#fff" stroke="#525252" stroke-width="1.5"/><rect x="451" y="681" width="358" height="72" rx="11" fill="#ededed"/><text x="470" y="709" class="screen-title">5. Claim an item</text><text x="470" y="734" class="small">From Drinks on the item list (3)</text><text x="472" y="791" class="screen-title">You’re bringing: Drinks</text><text x="472" y="842" class="label">Signed-in account</text><rect x="472" y="851" width="316" height="44" rx="4" fill="#f3f3f3" stroke="#525252" stroke-width="1.5"/><text x="484" y="879" class="body">Kea</text><text x="472" y="909" class="small">Name comes from the signed-in account.</text><text x="472" y="926" class="small">If someone already claimed this item,</text><text x="472" y="946" class="small">show who claimed it and refresh the list.</text><rect x="472" y="990" width="316" height="42" rx="6" fill="#252525" stroke="#525252" stroke-width="1.5"/><text x="630" y="1017" class="button light">Confirm → items (3)</text><rect x="472" y="1048" width="316" height="42" rx="6" fill="#fff" stroke="#525252" stroke-width="1.5"/><text x="630" y="1075" class="button">Cancel → items (3)</text></g>
+<g id="shared-view"><rect x="860" y="680" width="360" height="438" rx="12" fill="#fff" stroke="#525252" stroke-width="1.5"/><rect x="861" y="681" width="358" height="72" rx="11" fill="#ededed"/><text x="880" y="709" class="screen-title">6. Shared event result</text><text x="880" y="734" class="small">Same item list (3), after a successful claim</text><text x="882" y="783" class="count">2 still needed · 1 claimed</text><rect x="882" y="801" width="316" height="63" rx="6" fill="#fff" stroke="#525252" stroke-width="1.5"/><text x="894" y="825" class="body">Pizza</text><text x="894" y="848" class="small">Still needed</text><text x="1185" y="835" class="action">Claim</text><rect x="882" y="875" width="316" height="63" rx="6" fill="#fff" stroke="#525252" stroke-width="1.5"/><text x="894" y="899" class="body">Drinks</text><text x="894" y="922" class="small">Claimed by Kea</text><rect x="882" y="949" width="316" height="63" rx="6" fill="#fff" stroke="#525252" stroke-width="1.5"/><text x="894" y="973" class="body">Plates</text><text x="894" y="996" class="small">Still needed</text><text x="1185" y="983" class="action">Claim</text><text x="882" y="1045" class="small">Another participant sees this same claim.</text><text x="882" y="1069" class="small">This is the planned live-sync result.</text><text x="882" y="1093" class="small">Disconnected? Show that changes are pending.</text></g>
+
+<text x="40" y="1163" class="note">Invite another participant: share the code (3 → 7); they join the same event (1 → 8 → 3).</text>
+<g id="share-code">
+<rect x="40" y="1190" width="360" height="438" rx="12" fill="#fff" stroke="#525252" stroke-width="1.5"/>
+<rect x="41" y="1191" width="358" height="72" rx="11" fill="#ededed"/>
+<text x="60" y="1219" class="screen-title">7. Invite code</text>
+<text x="60" y="1244" class="small">From Invite code on item list (3)</text>
+<text x="62" y="1295" class="screen-title">Game night</text>
+<text x="62" y="1321" class="small">Share this code with your group.</text>
+<rect x="62" y="1342" width="316" height="70" rx="7" fill="#f9f9f9" stroke="#525252" stroke-width="1.5"/>
+<text x="220" y="1386" class="title" text-anchor="middle">K7M2Q9</text>
+<rect x="62" y="1432" width="316" height="42" rx="6" fill="#252525" stroke="#525252" stroke-width="1.5"/>
+<text x="220" y="1459" class="button light">Copy code</text>
+<rect x="62" y="1490" width="316" height="42" rx="6" fill="#fff" stroke="#525252" stroke-width="1.5"/>
+<text x="220" y="1517" class="button">Back → items (3)</text>
+<text x="62" y="1570" class="small">Code shown here is sample data.</text>
+<text x="62" y="1594" class="small">Copying does not create another event.</text>
+</g>
+<g id="join-event">
+<rect x="450" y="1190" width="360" height="438" rx="12" fill="#fff" stroke="#525252" stroke-width="1.5"/>
+<rect x="451" y="1191" width="358" height="72" rx="11" fill="#ededed"/>
+<text x="470" y="1219" class="screen-title">8. Join event</text>
+<text x="470" y="1244" class="small">From Events (1), after signing in (9)</text>
+<text x="472" y="1298" class="label">Six-character invite code *</text>
+<rect x="472" y="1312" width="316" height="50" rx="4" fill="#fff" stroke="#525252" stroke-width="1.5"/>
+<text x="484" y="1344" class="screen-title">K7M2Q9</text>
+<text x="472" y="1395" class="small">Invalid code? Stay here and offer Retry.</text>
+<rect x="472" y="1420" width="316" height="42" rx="6" fill="#252525" stroke="#525252" stroke-width="1.5"/>
+<text x="630" y="1447" class="button light">Join → items (3)</text>
+<rect x="472" y="1478" width="316" height="42" rx="6" fill="#fff" stroke="#525252" stroke-width="1.5"/>
+<text x="630" y="1505" class="button">Cancel → events (1)</text>
+<text x="472" y="1560" class="small">Join opens the existing shared event.</text>
+<text x="472" y="1584" class="small">Check access before showing its items.</text>
+<text x="472" y="1608" class="small">Already joined? Open it without a duplicate.</text>
+</g>
+
+<g id="sign-in">
+<rect x="860" y="1190" width="360" height="438" rx="12" fill="#fff" stroke="#525252" stroke-width="1.5"/>
+<rect x="861" y="1191" width="358" height="72" rx="11" fill="#ededed"/>
+<text x="880" y="1219" class="screen-title">9. Sign in</text>
+<text x="880" y="1244" class="small">App entry when signed out</text>
+<text x="882" y="1301" class="screen-title">Welcome</text>
+<text x="882" y="1340" class="body">Sign in to create or join an event</text>
+<text x="882" y="1365" class="body">and claim what you are bringing.</text>
+<rect x="882" y="1400" width="316" height="42" rx="6" fill="#252525" stroke="#525252" stroke-width="1.5"/>
+<text x="1040" y="1427" class="button light">Sign in</text>
+<text x="882" y="1480" class="label">After successful sign-in → Events (1)</text>
+<text x="882" y="1510" class="small">Failed or cancelled? Stay signed out here.</text>
+<text x="882" y="1536" class="small">Keep a pending invite code for retry.</text>
+<text x="882" y="1576" class="small">Session expired? Sign in, then recheck access.</text>
+<text x="882" y="1602" class="small">Claims use the signed-in account identity.</text>
+</g>
+<text x="40" y="1670" class="note">Login first: sign in before creating or joining an event. Authentication details stay with the auth owner.</text>
+<text x="40" y="1697" class="note">Live-sync requirement: confirm a claim only after the shared backend accepts it; handle competing claims.</text>
+<text x="40" y="1724" class="note">Open WhosBringingWhat_Flow.md for routes, empty/error states, task ownership, and open decisions.</text></svg>
