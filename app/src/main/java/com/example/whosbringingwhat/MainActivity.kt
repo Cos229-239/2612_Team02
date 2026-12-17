@@ -1,7 +1,11 @@
 
 package com.example.whosbringingwhat
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.os.Build
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -11,6 +15,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.example.whosbringingwhat.ui.theme.WhosBringingWhatTheme
 import repository.FirebaseRepository
@@ -38,6 +43,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun BringingWhatApp(repository: FirebaseRepository) {
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
 
     var screen by remember { mutableStateOf("Sign In") }
     var name by remember { mutableStateOf("") }
@@ -351,7 +357,7 @@ fun BringingWhatApp(repository: FirebaseRepository) {
                     OutlinedTextField(
                         value = quantity,
                         onValueChange = {
-                            quantity = it.filter { char -> char.isDigit() }
+                            quantity = it
                         },
                         label = { Text("Quantity") },
                         modifier = Modifier.fillMaxWidth(),
@@ -360,12 +366,12 @@ fun BringingWhatApp(repository: FirebaseRepository) {
                     )
 
                     AppButton("Add Item", !busy) {
-                        val amount = quantity.toIntOrNull()
+                        val amount = parseItemQuantity(quantity)
 
                         if (itemName.isBlank()) {
                             error = "Please enter an item."
                         } else if (amount == null || amount < 1) {
-                            error = "Please enter a valid quantity."
+                            error = "Enter a whole-number quantity of at least 1."
                         } else {
                             performAction {
                                 val code = currentEvent?.eventCode.orEmpty()
@@ -430,12 +436,42 @@ fun BringingWhatApp(repository: FirebaseRepository) {
                 }
 
                 "Invite Code" -> {
+                    val code = currentEvent?.eventCode.orEmpty()
                     Text("Share this code with your guests.")
 
                     Text(
-                        text = currentEvent?.eventCode.orEmpty(),
+                        text = code,
                         style = MaterialTheme.typography.displayMedium
                     )
+
+                    AppButton("Copy code", !busy && code.isNotBlank()) {
+                        error = ""
+                        val copied = try {
+                            val clipboard = context.getSystemService(
+                                ClipboardManager::class.java
+                            )
+                            if (clipboard == null) {
+                                false
+                            } else {
+                                clipboard.setPrimaryClip(
+                                    ClipData.newPlainText("Event invite code", code)
+                                )
+                                true
+                            }
+                        } catch (_: Exception) {
+                            false
+                        }
+
+                        if (!copied) {
+                            error = "Unable to copy. The code is still shown above."
+                        } else if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2) {
+                            Toast.makeText(
+                                context,
+                                "Invite code copied.",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    }
 
                     AppButton("Back to Event", !busy) {
                         navigate("Shared Item List")
@@ -448,7 +484,7 @@ fun BringingWhatApp(repository: FirebaseRepository) {
                     OutlinedTextField(
                         value = inviteCode,
                         onValueChange = {
-                            inviteCode = it.uppercase().take(6)
+                            inviteCode = it
                         },
                         label = { Text("Invite Code") },
                         modifier = Modifier.fillMaxWidth(),
@@ -457,11 +493,12 @@ fun BringingWhatApp(repository: FirebaseRepository) {
                     )
 
                     AppButton("Join Event", !busy) {
-                        if (inviteCode.length != 6) {
-                            error = "Enter a valid six-character code."
+                        val code = normalizeInviteCode(inviteCode)
+                        if (code == null) {
+                            error = "Enter six letters or numbers."
                         } else {
                             performAction {
-                                val event = repository.joinEvent(inviteCode)
+                                val event = repository.joinEvent(code)
 
                                 if (event != null) {
                                     currentEvent = event
