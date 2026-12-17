@@ -351,7 +351,7 @@ fun BringingWhatApp(repository: FirebaseRepository) {
                     OutlinedTextField(
                         value = quantity,
                         onValueChange = {
-                            quantity = it.filter { char -> char.isDigit() }
+                            quantity = it
                         },
                         label = { Text("Quantity") },
                         modifier = Modifier.fillMaxWidth(),
@@ -360,12 +360,12 @@ fun BringingWhatApp(repository: FirebaseRepository) {
                     )
 
                     AppButton("Add Item", !busy) {
-                        val amount = quantity.toIntOrNull()
+                        val amount = parseItemQuantity(quantity)
 
                         if (itemName.isBlank()) {
                             error = "Please enter an item."
                         } else if (amount == null || amount < 1) {
-                            error = "Please enter a valid quantity."
+                            error = "Enter a whole-number quantity of at least 1."
                         } else {
                             performAction {
                                 val code = currentEvent?.eventCode.orEmpty()
@@ -448,7 +448,7 @@ fun BringingWhatApp(repository: FirebaseRepository) {
                     OutlinedTextField(
                         value = inviteCode,
                         onValueChange = {
-                            inviteCode = it.uppercase().take(6)
+                            inviteCode = it
                         },
                         label = { Text("Invite Code") },
                         modifier = Modifier.fillMaxWidth(),
@@ -457,11 +457,12 @@ fun BringingWhatApp(repository: FirebaseRepository) {
                     )
 
                     AppButton("Join Event", !busy) {
-                        if (inviteCode.length != 6) {
-                            error = "Enter a valid six-character code."
+                        val code = normalizeInviteCode(inviteCode)
+                        if (code == null) {
+                            error = "Enter six letters or numbers."
                         } else {
                             performAction {
-                                val event = repository.joinEvent(inviteCode)
+                                val event = repository.joinEvent(code)
 
                                 if (event != null) {
                                     currentEvent = event
